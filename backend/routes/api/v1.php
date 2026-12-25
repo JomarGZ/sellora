@@ -13,8 +13,10 @@ use App\Http\Controllers\Api\V1\ShippingOptionController;
 use App\Http\Controllers\Api\V1\CartController;
 use App\Http\Controllers\Api\V1\InvoiceController;
 use App\Http\Controllers\Api\V1\SocialAuthController;
+use App\Http\Controllers\Api\V1\StockSubscriptionController;
 use App\Http\Controllers\Api\V1\UserAddressController;
 use App\Http\Controllers\Api\V1\UserController;
+use App\Http\Controllers\Api\V1\WishlistController;
 use App\Http\Controllers\WebhookController;
 use Illuminate\Support\Facades\Route;
 
@@ -175,6 +177,16 @@ Route::name('api.v1.')->group(function () {
         */
         Route::prefix('reviews')->name('reviews.')->group(function () {
             Route::post('/', [ProductItemReviewController::class, 'store'])->name('store');
+        });
+
+        Route::prefix('wishlist')->name('wishlist.')->group(function () {
+            Route::post('/', [WishlistController::class, 'store'])->name('store');
+            Route::delete('/{productId}', [WishlistController::class, 'destroy'])->name('destroy');
+        });
+
+        Route::prefix('stock-subscriptions')->name('stock-subscriptions.')->group(function () {
+            Route::post('/', [StockSubscriptionController::class, 'store'])->name('store');
+            Route::delete('/{id}', [StockSubscriptionController::class, 'destroy'])->name('destroy');
         });
     });
 

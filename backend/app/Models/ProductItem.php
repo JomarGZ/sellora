@@ -97,6 +97,11 @@ final class ProductItem extends Model
         return $this->hasMany(ProductItemReview::class);
     }
 
+    public function stockSubscriptions()
+    {
+        return $this->hasMany(BackInStockSubscription::class);
+    }
+
     public function primaryImage()
     {
         return $this->hasOne(ProductItemImage::class)->where('is_primary', true);
