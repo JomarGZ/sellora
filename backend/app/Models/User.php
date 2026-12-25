@@ -109,6 +109,11 @@ final class User extends Authenticatable implements FilamentUser, HasName, MustV
         return $this->hasMany(ProductItemReview::class);
     }
 
+    public function stockSubscriptions()
+    {
+        return $this->hasMany(BackInStockSubscription::class);
+    }
+
     #[Scope]
     protected function isAdmin(Builder $query): void
     {
